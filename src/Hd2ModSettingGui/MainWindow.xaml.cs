@@ -304,10 +304,14 @@ namespace Hd2ModSettingGui
         }
 
         // ---------------------------------------------------------------- the page with a mod
+        // the two columns on the left: the mods and a mod's groups (240 and 200 until 1.21.1; the
+        // user, 2026-11-28: wider, so that long names are not cut)
+        const double ModsWidth = 280, GroupsWidth = 240;
+
         FrameworkElement BuildMain()
         {
             var g = new Grid();
-            g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(240) });
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(ModsWidth) });
             g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             g.ColumnDefinitions.Add(new ColumnDefinition());
             // the mods
@@ -366,7 +370,7 @@ namespace Hd2ModSettingGui
                 main.Children.Add(profileBar);
             }
             var content = new Grid { Background = B("Ground700") };
-            content.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(200) });
+            content.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(GroupsWidth) });
             content.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             content.ColumnDefinitions.Add(new ColumnDefinition());
             main.Children.Add(content);
@@ -1693,7 +1697,7 @@ namespace Hd2ModSettingGui
         FrameworkElement BuildEmpty()
         {
             var g = new Grid();
-            g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(240) });
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(ModsWidth) });
             g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             g.ColumnDefinitions.Add(new ColumnDefinition());
             var nav = new StackPanel { Margin = new Thickness(16, 24, 16, 16) };
