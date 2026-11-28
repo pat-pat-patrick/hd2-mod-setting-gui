@@ -1842,6 +1842,10 @@ namespace Hd2ModSettingGui
         /// <summary>The window's content, taken out to be a tab of HD2 Mod Quick Deploy's window
         /// (0.25.0; the user, 2026-11-26: plugin windows piled up), without the caption's
         /// minimise, maximise and close: the tab has its own. This window is never shown.</summary>
+        // the widest the window's content is drawn in a tab: three columns, a little wider than
+        // the manager's own pages (1100)
+        const double TabWidth = 1240;
+
         internal FrameworkElement Untie()
         {
             Tabbed = true;
@@ -1850,6 +1854,16 @@ namespace Hd2ModSettingGui
             root.BorderThickness = new Thickness(0);
             root.Resources.MergedDictionaries.Add(Theme.Res);
             foreach (var b in new UIElement[] { MinBtn, MaxBtn, CloseBtn }) b.Visibility = Visibility.Collapsed;
+            // a column in the middle, not the whole of the manager's window (the user, 2026-11-28:
+            // "太分散到两边了"): the title band and the footer stay edge to edge, what is in them
+            // and the body between them as wide as TabWidth
+            if (root.Child is DockPanel dock)
+            {
+                if (dock.Children.OfType<Border>().FirstOrDefault(b => DockPanel.GetDock(b) == Dock.Top) is Border head && head.Child is FrameworkElement h)
+                    h.MaxWidth = TabWidth;
+                if (Footer.Child is FrameworkElement f) f.MaxWidth = TabWidth - f.Margin.Left - f.Margin.Right;
+            }
+            Body.MaxWidth = TabWidth;
             // read again each time the tab comes back, as the window does when it is activated
             root.IsVisibleChanged += (s, e) => { if ((bool)e.NewValue) ReadPlaces(); };
             return root;
